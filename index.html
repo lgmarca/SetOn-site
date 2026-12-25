@@ -3,20 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SetOn: Suporte</title>
+<title>SetOn: treino de musculação para iPhone e Apple Watch</title>
+<meta name="description" content="O SetOn guarda cada série e mostra a sua última carga na hora da próxima. Para iPhone e Apple Watch. Ainda não está na App Store.">
+<meta name="theme-color" content="#d9d9d7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#d9d9d7" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="inicio.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.mov = "on";</script>
+<script src="cena.js" defer></script>
 </head>
 <body>
+<div class="idioma" id="pt" lang="pt-BR">
+
 <main>
-<h1>SetOn</h1>
-<p>Registro de treinos de musculação para iPhone e Apple Watch.</p>
-
-<h2>Suporte</h2>
-<p>Dúvidas, problemas ou sugestões: <a href="mailto:lgmarca@outlook.com.br">lgmarca@outlook.com.br</a></p>
-<p class="data">Support · Soporte: <a href="mailto:lgmarca@outlook.com.br">lgmarca@outlook.com.br</a></p>
-
-<h2>Privacidade</h2>
-<p><a href="privacidade.html">Política de Privacidade</a> · <a href="privacidade.html#en">Privacy Policy</a> · <a href="privacidade.html#es">Política de Privacidad</a></p>
+<section class="heroi"><div class="cena">
+<header class="topo larg">
+<a class="logo" href="index.html#pt"><img src="img/logo-claro.svg" width="1250" height="389" alt="SetOn"></a>
+<nav aria-label="Páginas"><a href="privacidade.html">Privacidade</a><a href="suporte.html">Suporte</a></nav>
+<nav class="linguas" aria-label="Idioma"><a href="#pt" lang="pt-BR" aria-label="Português" aria-current=true>PT</a><a href="#en" lang="en" aria-label="English">EN</a><a href="#es" lang="es" aria-label="Español">ES</a></nav>
+</header>
+<div class="diz larg"><h1>Saiba quanto<br>levantou.<br>Supere hoje.</h1>
+<p>O SetOn guarda cada série e mostra a sua última carga na hora da próxima. Para iPhone e Apple Watch. Ainda não está na App Store.</p>
+<div class="acoes"><a class="botao" href="suporte.html">Falar com o suporte</a><a href="privacidade.html">Política de privacidade</a></div></div>
+<div class="ferro"><picture><source srcset="img/q/a-00.webp" media="(max-aspect-ratio: 1/1)"><img src="img/q/l-00.webp" width="1600" height="1000" alt=""></picture><canvas class="filme" aria-hidden="true"></canvas></div>
+<div class="carga" aria-hidden="true"><p class="quando"><span>Última vez</span><span>Hoje</span></p><p class="n"><b>80</b><small>kg</small></p></div>
+</div></section>
+<section class="serie"><div class="fundo"><picture><source srcset="img/iphone-na-anilha-pt-alta.webp" media="(max-aspect-ratio: 1/1)"><img class="foto" src="img/iphone-na-anilha-pt.webp" width="1920" height="1200" loading="lazy" alt="Tabela de séries do supino reto: anterior 80 por 7, hoje 80 por 8, próxima 82,5 por 6, e descanso em 1:12."></picture></div><div class="larg">
+<div class="cabeca"><h2>A última carga ao lado da próxima.</h2><p>Você vê o que fez no treino anterior, ajusta o peso e marca a série. O descanso começa a contar sozinho.</p></div>
+</div></section>
+<section class="mapa"><div class="fundo"><img class="foto" src="img/fundo-parede.webp" width="1600" height="1000" loading="lazy" alt=""></div><div class="larg">
+<input type="radio" name="dias-pt" id="d7-pt" class="r7" checked><input type="radio" name="dias-pt" id="d30-pt" class="r30">
+<div class="cabeca"><h2>Peito&nbsp;em&nbsp;dia. E&nbsp;as&nbsp;pernas?</h2><p>O mapa pinta os músculos que você treinou e deixa apagados os que ficaram de fora.</p>
+<ul class="semana"><li><b>Seg</b>Peito e tríceps<i></i></li><li><b>Qua</b>Costas e bíceps<i></i></li><li class=falta><b>Sex</b>Pernas<i></i></li></ul>
+<div class="dias" role="group" aria-label="Período"><label for="d7-pt">7 dias</label><label for="d30-pt">30 dias</label></div>
+<p class="faltam"><span class="s7">7 grupos sem treino</span><span class="s30">3 grupos sem treino</span></p></div>
+<div class="corpo frente"><img class="c0" src="img/corpo-frente-0.svg" width="622" height="1244" loading="lazy" alt=""><img class="c1" src="img/corpo-frente-1.svg" width="622" height="1244" loading="lazy" alt=""><img class="c7" src="img/corpo-frente-7.svg" width="622" height="1244" loading="lazy" alt="Corpo de frente e de costas com os músculos treinados pintados."><img class="c30" src="img/corpo-frente-30.svg" width="622" height="1244" loading="lazy" alt=""></div>
+<div class="corpo costas"><img class="c0" src="img/corpo-costas-0.svg" width="622" height="1244" loading="lazy" alt=""><img class="c1" src="img/corpo-costas-1.svg" width="622" height="1244" loading="lazy" alt=""><img class="c7" src="img/corpo-costas-7.svg" width="622" height="1244" loading="lazy" alt=""><img class="c30" src="img/corpo-costas-30.svg" width="622" height="1244" loading="lazy" alt=""></div>
+</div></section>
+<section class="montar"><div class="fundo"><img class="foto" src="img/fundo-sala.webp" width="1600" height="1000" loading="lazy" alt=""></div><canvas aria-hidden="true"></canvas><div class="larg">
+<div class="cabeca"><h2>Sua vez: monte a barra.</h2><p>Toque nas anilhas. No app é ao contrário: você digita a carga e vê o que pôr de cada lado.</p></div>
+<div class="conta"><p class="n"><b>82,5</b><small>kg</small></p><p class="lado">Por lado: <b data-vazio="só a barra">25 + 5 + 1,25</b></p></div>
+<div class="ferro"><img src="img/barra-montada.webp" width="1200" height="640" loading="lazy" alt="Barra olímpica com anilhas de 25, 5 e 1,25 kg de cada lado."></div>
+<div class="painel"><div class="discos" role="group" aria-label="Anilhas"><button type="button" data-kg="25" style="--d:5rem" aria-label="Pôr anilha de 25 kg">25</button><button type="button" data-kg="20" style="--d:5rem" aria-label="Pôr anilha de 20 kg">20</button><button type="button" data-kg="15" style="--d:5rem" aria-label="Pôr anilha de 15 kg">15</button><button type="button" data-kg="10" style="--d:4.25rem" aria-label="Pôr anilha de 10 kg">10</button><button type="button" data-kg="5" style="--d:3.625rem" aria-label="Pôr anilha de 5 kg">5</button><button type="button" data-kg="2.5" style="--d:3.25rem" aria-label="Pôr anilha de 2,5 kg">2,5</button><button type="button" data-kg="1.25" style="--d:3rem" aria-label="Pôr anilha de 1,25 kg">1,25</button></div><div class="desfaz"><button type="button" class="tira">Tirar</button><button type="button" class="limpa">Limpar</button></div><p class="aviso">Algumas anilhas já não cabem na barra.</p></div><p class="voz" aria-live="polite"></p>
+</div></section>
+<section class="leque"><div class="fundo"><img class="foto" src="img/fundo-parede.webp" width="1600" height="1000" loading="lazy" alt=""></div><div class="larg"><h2>Do aquecimento ao recorde.</h2></div>
+<ul><li><img src="img/iphone-treino-pt.webp" width="1179" height="2556" loading="lazy" alt="Tela do treino em andamento, com o relógio da sessão, as séries do supino e o descanso."></li><li><img src="img/iphone-resumo-pt.webp" width="1179" height="2556" loading="lazy" alt="Tela do SetOn no iPhone ao fim do treino: Peito e tríceps, 5.579 kg de volume, 52 minutos, 18 séries e recorde pessoal de 82,5 kg no supino reto."></li><li><img src="img/iphone-anilhas-pt.webp" width="1179" height="2556" loading="lazy" alt="Calculadora de anilhas: 82,5 kg, por lado 25 + 5 + 1,25."></li></ul></section>
+<section class="mais"><div class="larg"><h2>E o resto do treino.</h2>
+<div class="grade">
+<article class="g-corrida"><div class="arte" aria-hidden="true"><svg viewBox="0 0 760 300" preserveAspectRatio="xMidYMid slice"><path class="agua" d="M306 132 C352 98 440 108 478 142 C512 172 494 206 440 208 C398 210 376 192 336 194 C284 196 268 160 306 132 Z"/><path class="ruas" d="M-10 214 C110 206 150 262 262 272 C400 284 520 262 610 226 C680 198 720 206 770 196M92 -10 C116 80 96 150 118 212 C130 250 128 280 122 310M-10 62 C90 66 170 40 262 38 C380 34 480 20 560 44 C640 68 700 54 770 60M640 -10 C628 90 654 160 640 214 C632 250 650 280 652 310"/><path class="rota" pathLength="1" d="M238 250 C196 222 188 150 224 106 C262 60 352 58 420 66 C500 74 566 100 574 156 C582 214 520 244 446 246 C404 248 372 236 330 238"/><circle class="ini" cx="238" cy="250" r="8"/><circle class="fim-r" cx="330" cy="238" r="10"/></svg></div><div class="linha"><div><h3>Corridas com percurso</h3><p>Distância, tempo e trajeto pelo GPS do iPhone.</p></div><p class="n" aria-hidden="true">6,42<small>km</small></p></div></article>
+<article class="g-pulso"><div class="arte" aria-hidden="true"><p class="n">132<small>bpm</small></p><p class="zona"><i></i><i></i><i class="on"></i><i></i><i></i></p><p class="peq">Zona 3 · Aeróbico</p></div><h3>Direto do pulso</h3><p>Marque séries e veja os batimentos no Apple Watch.</p></article>
+<article><div class="arte" aria-hidden="true"><ul class="rotinas"><li>Peito e tríceps</li><li>Costas e bíceps</li><li>Pernas</li></ul></div><h3>Suas rotinas</h3><p>Com exercícios da biblioteca ou criados por você.</p></article>
+<article><div class="arte" aria-hidden="true"><p class="peq">Proteína</p><p class="n">118<small>de 150 g</small></p><p class="barra"><i></i></p></div><h3>Refeições e água</h3><p>Anote só se quiser.</p></article>
+<article><div class="arte" aria-hidden="true"><ul class="apps"><li>Hevy</li><li>Strong</li><li>FitNotes</li></ul></div><h3>Traga seu histórico</h3><p>Importe a planilha do outro app. Exporte a sua quando quiser.</p></article>
+</div></div></section>
+<section class="dados"><div class="larg"><h2>Sem conta.<br>Sem anúncios.<br>Sem rastreamento.</h2><div><p>O que você registra fica no seu iPhone e no seu Apple Watch, e nós não recebemos nada disso. Se o Backup do iCloud estiver ligado, a Apple inclui seus treinos na cópia do iPhone. As calorias lidas do Saúde e o peso, a altura, a idade e o sexo do Perfil ficam fora.</p><p><a href="privacidade.html">Ler a política de privacidade</a></p></div></div></section>
+<section class="fim larg">
+<div><h2>Fale com a gente</h2><p>Dúvida, problema ou sugestão:</p><a class="email" href="mailto:lgmarca@outlook.com.br">lgmarca@outlook.com.br</a><p><a href="suporte.html">Ver as respostas do suporte</a></p></div>
+<div><h2>Aviso de saúde</h2><p>O SetOn registra treinos e faz estimativas, como a de calorias. Ele não dá diagnóstico nem substitui médico, nutricionista ou profissional de Educação Física. Consulte um médico antes de decidir sobre a sua saúde. Para pessoas a partir de 13 anos.</p></div>
+</section>
 </main>
+<footer class="rodape"><div class="larg">
+<nav aria-label="Páginas"><a href="index.html#pt">Início</a><a href="privacidade.html">Privacidade</a><a href="suporte.html">Suporte</a></nav>
+<p>Feito para iPhone com iOS 18 ou mais recente e Apple Watch com watchOS 10 ou mais recente.</p>
+<p>As telas mostram dados de exemplo. Desenho do corpo: react-native-body-highlighter (<a href="img/licenca-desenho-do-corpo.txt">licença MIT</a>).</p><p>Apple, iPhone, Apple Watch, iCloud e App Store são marcas da Apple Inc., registradas nos EUA e em outros países. O SetOn é um app independente.</p>
+</div></footer>
+</div>
+
+<div class="idioma" id="en" lang="en">
+
+<main>
+<section class="heroi"><div class="cena">
+<header class="topo larg">
+<a class="logo" href="index.html#en"><img src="img/logo-claro.svg" width="1250" height="389" alt="SetOn"></a>
+<nav aria-label="Pages"><a href="privacidade.html#en">Privacy</a><a href="suporte.html#en">Support</a></nav>
+<nav class="linguas" aria-label="Language"><a href="#pt" lang="pt-BR" aria-label="Português">PT</a><a href="#en" lang="en" aria-label="English" aria-current=true>EN</a><a href="#es" lang="es" aria-label="Español">ES</a></nav>
+</header>
+<div class="diz larg"><h1>Know what<br>you lifted.<br>Beat it today.</h1>
+<p>SetOn keeps every set and shows your last weight when the next one starts. For iPhone and Apple Watch. Not on the App Store yet.</p>
+<div class="acoes"><a class="botao" href="suporte.html#en">Contact support</a><a href="privacidade.html#en">Privacy policy</a></div></div>
+<div class="ferro"><picture><source srcset="img/q/a-00.webp" media="(max-aspect-ratio: 1/1)"><img src="img/q/l-00.webp" width="1600" height="1000" alt=""></picture><canvas class="filme" aria-hidden="true"></canvas></div>
+<div class="carga" aria-hidden="true"><p class="quando"><span>Last time</span><span>Today</span></p><p class="n"><b>80</b><small>kg</small></p></div>
+</div></section>
+<section class="serie"><div class="fundo"><picture><source srcset="img/iphone-na-anilha-en-alta.webp" media="(max-aspect-ratio: 1/1)"><img class="foto" src="img/iphone-na-anilha-en.webp" width="1920" height="1200" loading="lazy" alt="Bench press set table: previous 80 by 7, today 80 by 8, next 82.5 by 6, and a rest timer at 1:12."></picture></div><div class="larg">
+<div class="cabeca"><h2>Last time’s weight, next to today’s.</h2><p>See what you lifted last session, adjust the weight and check off the set. The rest timer starts on its own.</p></div>
+</div></section>
+<section class="mapa"><div class="fundo"><img class="foto" src="img/fundo-parede.webp" width="1600" height="1000" loading="lazy" alt=""></div><div class="larg">
+<input type="radio" name="dias-en" id="d7-en" class="r7" checked><input type="radio" name="dias-en" id="d30-en" class="r30">
+<div class="cabeca"><h2>Chest,&nbsp;done. What&nbsp;about&nbsp;legs?</h2><p>The map colors the muscles you trained and leaves the ones you skipped unlit.</p>
+<ul class="semana"><li><b>Mon</b>Chest and triceps<i></i></li><li><b>Wed</b>Back and biceps<i></i></li><li class=falta><b>Fri</b>Legs<i></i></li></ul>
+<div class="dias" role="group" aria-label="Period"><label for="d7-en">7 days</label><label for="d30-en">30 days</label></div>
+<p class="faltam"><span class="s7">7 groups without training</span><span class="s30">3 groups without training</span></p></div>
+<div class="corpo frente"><img class="c0" src="img/corpo-frente-0.svg" width="622" height="1244" loading="lazy" alt=""><img class="c1" src="img/corpo-frente-1.svg" width="622" height="1244" loading="lazy" alt=""><img class="c7" src="img/corpo-frente-7.svg" width="622" height="1244" loading="lazy" alt="Front and back of a body with the trained muscles colored in."><img class="c30" src="img/corpo-frente-30.svg" width="622" height="1244" loading="lazy" alt=""></div>
+<div class="corpo costas"><img class="c0" src="img/corpo-costas-0.svg" width="622" height="1244" loading="lazy" alt=""><img class="c1" src="img/corpo-costas-1.svg" width="622" height="1244" loading="lazy" alt=""><img class="c7" src="img/corpo-costas-7.svg" width="622" height="1244" loading="lazy" alt=""><img class="c30" src="img/corpo-costas-30.svg" width="622" height="1244" loading="lazy" alt=""></div>
+</div></section>
+<section class="montar"><div class="fundo"><img class="foto" src="img/fundo-sala.webp" width="1600" height="1000" loading="lazy" alt=""></div><canvas aria-hidden="true"></canvas><div class="larg">
+<div class="cabeca"><h2>Your turn: load the bar.</h2><p>Tap the plates. The app does the reverse: type the weight and see what goes on each side.</p></div>
+<div class="conta"><p class="n"><b>82.5</b><small>kg</small></p><p class="lado">Per side: <b data-vazio="just the bar">25 + 5 + 1.25</b></p></div>
+<div class="ferro"><img src="img/barra-montada.webp" width="1200" height="640" loading="lazy" alt="Olympic barbell with 25, 5 and 1.25 kg plates on each side."></div>
+<div class="painel"><div class="discos" role="group" aria-label="Plates"><button type="button" data-kg="25" style="--d:5rem" aria-label="Add 25 kg plate">25</button><button type="button" data-kg="20" style="--d:5rem" aria-label="Add 20 kg plate">20</button><button type="button" data-kg="15" style="--d:5rem" aria-label="Add 15 kg plate">15</button><button type="button" data-kg="10" style="--d:4.25rem" aria-label="Add 10 kg plate">10</button><button type="button" data-kg="5" style="--d:3.625rem" aria-label="Add 5 kg plate">5</button><button type="button" data-kg="2.5" style="--d:3.25rem" aria-label="Add 2.5 kg plate">2.5</button><button type="button" data-kg="1.25" style="--d:3rem" aria-label="Add 1.25 kg plate">1.25</button></div><div class="desfaz"><button type="button" class="tira">Remove</button><button type="button" class="limpa">Clear</button></div><p class="aviso">No room left on the bar for some plates.</p></div><p class="voz" aria-live="polite"></p>
+</div></section>
+<section class="leque"><div class="fundo"><img class="foto" src="img/fundo-parede.webp" width="1600" height="1000" loading="lazy" alt=""></div><div class="larg"><h2>From warm-up to personal record.</h2></div>
+<ul><li><img src="img/iphone-treino-en.webp" width="1179" height="2556" loading="lazy" alt="Workout in progress, with the session clock, bench press sets and rest timer."></li><li><img src="img/iphone-resumo-en.webp" width="1179" height="2556" loading="lazy" alt="SetOn on iPhone at the end of a workout: chest and triceps, 5,579 kg of volume, 52 minutes, 18 sets and an 82.5 kg bench press personal record."></li><li><img src="img/iphone-anilhas-en.webp" width="1179" height="2556" loading="lazy" alt="Plate calculator: 82.5 kg, 25 + 5 + 1.25 per side."></li></ul></section>
+<section class="mais"><div class="larg"><h2>And the rest of your training.</h2>
+<div class="grade">
+<article class="g-corrida"><div class="arte" aria-hidden="true"><svg viewBox="0 0 760 300" preserveAspectRatio="xMidYMid slice"><path class="agua" d="M306 132 C352 98 440 108 478 142 C512 172 494 206 440 208 C398 210 376 192 336 194 C284 196 268 160 306 132 Z"/><path class="ruas" d="M-10 214 C110 206 150 262 262 272 C400 284 520 262 610 226 C680 198 720 206 770 196M92 -10 C116 80 96 150 118 212 C130 250 128 280 122 310M-10 62 C90 66 170 40 262 38 C380 34 480 20 560 44 C640 68 700 54 770 60M640 -10 C628 90 654 160 640 214 C632 250 650 280 652 310"/><path class="rota" pathLength="1" d="M238 250 C196 222 188 150 224 106 C262 60 352 58 420 66 C500 74 566 100 574 156 C582 214 520 244 446 246 C404 248 372 236 330 238"/><circle class="ini" cx="238" cy="250" r="8"/><circle class="fim-r" cx="330" cy="238" r="10"/></svg></div><div class="linha"><div><h3>Runs with a route</h3><p>Distance, time and path from iPhone GPS.</p></div><p class="n" aria-hidden="true">6.42<small>km</small></p></div></article>
+<article class="g-pulso"><div class="arte" aria-hidden="true"><p class="n">132<small>bpm</small></p><p class="zona"><i></i><i></i><i class="on"></i><i></i><i></i></p><p class="peq">Zone 3 · Cardio</p></div><h3>Right from your wrist</h3><p>Check off sets and see your heart rate on Apple Watch.</p></article>
+<article><div class="arte" aria-hidden="true"><ul class="rotinas"><li>Chest and triceps</li><li>Back and biceps</li><li>Legs</li></ul></div><h3>Your routines</h3><p>With exercises from the library or your own.</p></article>
+<article><div class="arte" aria-hidden="true"><p class="peq">Protein</p><p class="n">118<small>of 150 g</small></p><p class="barra"><i></i></p></div><h3>Meals and water</h3><p>Log them only if you want to.</p></article>
+<article><div class="arte" aria-hidden="true"><ul class="apps"><li>Hevy</li><li>Strong</li><li>FitNotes</li></ul></div><h3>Bring your history</h3><p>Import the spreadsheet from another app. Export yours any time.</p></article>
+</div></div></section>
+<section class="dados"><div class="larg"><h2>No account.<br>No ads.<br>No tracking.</h2><div><p>What you record stays on your iPhone and Apple Watch, and we receive none of it. If iCloud Backup is on, Apple includes your workouts in your iPhone backup. Calories read from Health and your Profile weight, height, age and sex are left out.</p><p><a href="privacidade.html#en">Read the privacy policy</a></p></div></div></section>
+<section class="fim larg">
+<div><h2>Talk to us</h2><p>Questions, problems or suggestions:</p><a class="email" href="mailto:lgmarca@outlook.com.br">lgmarca@outlook.com.br</a><p><a href="suporte.html#en">See support answers</a></p></div>
+<div><h2>Health notice</h2><p>SetOn logs workouts and makes estimates, such as calories. It does not diagnose, and it does not replace a doctor, dietitian or fitness professional. Check with a doctor before making decisions about your health. For ages 13 and over.</p></div>
+</section>
+</main>
+<footer class="rodape"><div class="larg">
+<nav aria-label="Pages"><a href="index.html#en">Home</a><a href="privacidade.html#en">Privacy</a><a href="suporte.html#en">Support</a></nav>
+<p>Made for iPhone with iOS 18 or later and Apple Watch with watchOS 10 or later.</p>
+<p>Screens show sample data. Body drawing: react-native-body-highlighter (<a href="img/licenca-desenho-do-corpo.txt">MIT license</a>).</p><p>Apple, iPhone, Apple Watch, iCloud and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. SetOn is an independent app.</p>
+</div></footer>
+</div>
+
+<div class="idioma" id="es" lang="es">
+
+<main>
+<section class="heroi"><div class="cena">
+<header class="topo larg">
+<a class="logo" href="index.html#es"><img src="img/logo-claro.svg" width="1250" height="389" alt="SetOn"></a>
+<nav aria-label="Páginas"><a href="privacidade.html#es">Privacidad</a><a href="suporte.html#es">Soporte</a></nav>
+<nav class="linguas" aria-label="Idioma"><a href="#pt" lang="pt-BR" aria-label="Português">PT</a><a href="#en" lang="en" aria-label="English">EN</a><a href="#es" lang="es" aria-label="Español" aria-current=true>ES</a></nav>
+</header>
+<div class="diz larg"><h1>Mira cuánto<br>levantaste.<br>Supéralo hoy.</h1>
+<p>SetOn guarda cada serie y te muestra la última carga al empezar la próxima. Para iPhone y Apple Watch. Todavía no está en el App Store.</p>
+<div class="acoes"><a class="botao" href="suporte.html#es">Contactar con soporte</a><a href="privacidade.html#es">Política de privacidad</a></div></div>
+<div class="ferro"><picture><source srcset="img/q/a-00.webp" media="(max-aspect-ratio: 1/1)"><img src="img/q/l-00.webp" width="1600" height="1000" alt=""></picture><canvas class="filme" aria-hidden="true"></canvas></div>
+<div class="carga" aria-hidden="true"><p class="quando"><span>Última vez</span><span>Hoy</span></p><p class="n"><b>80</b><small>kg</small></p></div>
+</div></section>
+<section class="serie"><div class="fundo"><picture><source srcset="img/iphone-na-anilha-es-alta.webp" media="(max-aspect-ratio: 1/1)"><img class="foto" src="img/iphone-na-anilha-es.webp" width="1920" height="1200" loading="lazy" alt="Tabla de series de press de banca: anterior 80 por 7, hoy 80 por 8, próxima 82,5 por 6, y descanso en 1:12."></picture></div><div class="larg">
+<div class="cabeca"><h2>La última carga, al lado de la próxima.</h2><p>Ves lo que hiciste en la sesión anterior, ajustas el peso y marcas la serie. El descanso empieza a contar solo.</p></div>
+</div></section>
+<section class="mapa"><div class="fundo"><img class="foto" src="img/fundo-parede.webp" width="1600" height="1000" loading="lazy" alt=""></div><div class="larg">
+<input type="radio" name="dias-es" id="d7-es" class="r7" checked><input type="radio" name="dias-es" id="d30-es" class="r30">
+<div class="cabeca"><h2>Pecho&nbsp;al&nbsp;día. ¿Y&nbsp;las&nbsp;piernas?</h2><p>El mapa pinta los músculos que entrenaste y deja apagados los que quedaron fuera.</p>
+<ul class="semana"><li><b>Lun</b>Pecho y tríceps<i></i></li><li><b>Mié</b>Espalda y bíceps<i></i></li><li class=falta><b>Vie</b>Piernas<i></i></li></ul>
+<div class="dias" role="group" aria-label="Período"><label for="d7-es">7 días</label><label for="d30-es">30 días</label></div>
+<p class="faltam"><span class="s7">7 grupos sin entrenar</span><span class="s30">3 grupos sin entrenar</span></p></div>
+<div class="corpo frente"><img class="c0" src="img/corpo-frente-0.svg" width="622" height="1244" loading="lazy" alt=""><img class="c1" src="img/corpo-frente-1.svg" width="622" height="1244" loading="lazy" alt=""><img class="c7" src="img/corpo-frente-7.svg" width="622" height="1244" loading="lazy" alt="Cuerpo de frente y de espaldas con los músculos entrenados pintados."><img class="c30" src="img/corpo-frente-30.svg" width="622" height="1244" loading="lazy" alt=""></div>
+<div class="corpo costas"><img class="c0" src="img/corpo-costas-0.svg" width="622" height="1244" loading="lazy" alt=""><img class="c1" src="img/corpo-costas-1.svg" width="622" height="1244" loading="lazy" alt=""><img class="c7" src="img/corpo-costas-7.svg" width="622" height="1244" loading="lazy" alt=""><img class="c30" src="img/corpo-costas-30.svg" width="622" height="1244" loading="lazy" alt=""></div>
+</div></section>
+<section class="montar"><div class="fundo"><img class="foto" src="img/fundo-sala.webp" width="1600" height="1000" loading="lazy" alt=""></div><canvas aria-hidden="true"></canvas><div class="larg">
+<div class="cabeca"><h2>Te toca: carga la barra.</h2><p>Toca los discos. En la app es al revés: escribes la carga y ves qué poner en cada lado.</p></div>
+<div class="conta"><p class="n"><b>82,5</b><small>kg</small></p><p class="lado">Por lado: <b data-vazio="solo la barra">25 + 5 + 1,25</b></p></div>
+<div class="ferro"><img src="img/barra-montada.webp" width="1200" height="640" loading="lazy" alt="Barra olímpica con discos de 25, 5 y 1,25 kg en cada lado."></div>
+<div class="painel"><div class="discos" role="group" aria-label="Discos"><button type="button" data-kg="25" style="--d:5rem" aria-label="Poner disco de 25 kg">25</button><button type="button" data-kg="20" style="--d:5rem" aria-label="Poner disco de 20 kg">20</button><button type="button" data-kg="15" style="--d:5rem" aria-label="Poner disco de 15 kg">15</button><button type="button" data-kg="10" style="--d:4.25rem" aria-label="Poner disco de 10 kg">10</button><button type="button" data-kg="5" style="--d:3.625rem" aria-label="Poner disco de 5 kg">5</button><button type="button" data-kg="2.5" style="--d:3.25rem" aria-label="Poner disco de 2,5 kg">2,5</button><button type="button" data-kg="1.25" style="--d:3rem" aria-label="Poner disco de 1,25 kg">1,25</button></div><div class="desfaz"><button type="button" class="tira">Quitar</button><button type="button" class="limpa">Vaciar</button></div><p class="aviso">Algunos discos ya no caben en la barra.</p></div><p class="voz" aria-live="polite"></p>
+</div></section>
+<section class="leque"><div class="fundo"><img class="foto" src="img/fundo-parede.webp" width="1600" height="1000" loading="lazy" alt=""></div><div class="larg"><h2>Del calentamiento al récord.</h2></div>
+<ul><li><img src="img/iphone-treino-es.webp" width="1179" height="2556" loading="lazy" alt="Entrenamiento en curso, con el reloj de la sesión, las series de press de banca y el descanso."></li><li><img src="img/iphone-resumo-es.webp" width="1179" height="2556" loading="lazy" alt="SetOn en el iPhone al terminar el entrenamiento: pecho y tríceps, 5.579 kg de volumen, 52 minutos, 18 series y récord personal de 82,5 kg en press de banca."></li><li><img src="img/iphone-anilhas-es.webp" width="1179" height="2556" loading="lazy" alt="Calculadora de discos: 82,5 kg, por lado 25 + 5 + 1,25."></li></ul></section>
+<section class="mais"><div class="larg"><h2>Y el resto del entrenamiento.</h2>
+<div class="grade">
+<article class="g-corrida"><div class="arte" aria-hidden="true"><svg viewBox="0 0 760 300" preserveAspectRatio="xMidYMid slice"><path class="agua" d="M306 132 C352 98 440 108 478 142 C512 172 494 206 440 208 C398 210 376 192 336 194 C284 196 268 160 306 132 Z"/><path class="ruas" d="M-10 214 C110 206 150 262 262 272 C400 284 520 262 610 226 C680 198 720 206 770 196M92 -10 C116 80 96 150 118 212 C130 250 128 280 122 310M-10 62 C90 66 170 40 262 38 C380 34 480 20 560 44 C640 68 700 54 770 60M640 -10 C628 90 654 160 640 214 C632 250 650 280 652 310"/><path class="rota" pathLength="1" d="M238 250 C196 222 188 150 224 106 C262 60 352 58 420 66 C500 74 566 100 574 156 C582 214 520 244 446 246 C404 248 372 236 330 238"/><circle class="ini" cx="238" cy="250" r="8"/><circle class="fim-r" cx="330" cy="238" r="10"/></svg></div><div class="linha"><div><h3>Carreras con recorrido</h3><p>Distancia, tiempo y trayecto con el GPS del iPhone.</p></div><p class="n" aria-hidden="true">6,42<small>km</small></p></div></article>
+<article class="g-pulso"><div class="arte" aria-hidden="true"><p class="n">132<small>bpm</small></p><p class="zona"><i></i><i></i><i class="on"></i><i></i><i></i></p><p class="peq">Zona 3 · Cardio</p></div><h3>Desde la muñeca</h3><p>Marca series y mira tus pulsaciones en el Apple Watch.</p></article>
+<article><div class="arte" aria-hidden="true"><ul class="rotinas"><li>Pecho y tríceps</li><li>Espalda y bíceps</li><li>Piernas</li></ul></div><h3>Tus rutinas</h3><p>Con ejercicios de la biblioteca o creados por ti.</p></article>
+<article><div class="arte" aria-hidden="true"><p class="peq">Proteína</p><p class="n">118<small>de 150 g</small></p><p class="barra"><i></i></p></div><h3>Comidas y agua</h3><p>Anótalas solo si quieres.</p></article>
+<article><div class="arte" aria-hidden="true"><ul class="apps"><li>Hevy</li><li>Strong</li><li>FitNotes</li></ul></div><h3>Trae tu historial</h3><p>Importa la hoja de la otra app. Exporta la tuya cuando quieras.</p></article>
+</div></div></section>
+<section class="dados"><div class="larg"><h2>Sin cuenta.<br>Sin anuncios.<br>Sin rastreo.</h2><div><p>Lo que registras se queda en tu iPhone y tu Apple Watch, y nosotros no recibimos nada de eso. Si la copia en iCloud está activada, Apple incluye tus entrenamientos en la copia del iPhone. Las calorías leídas de Salud y el peso, la estatura, la edad y el sexo del Perfil quedan fuera.</p><p><a href="privacidade.html#es">Leer la política de privacidad</a></p></div></div></section>
+<section class="fim larg">
+<div><h2>Habla con nosotros</h2><p>Dudas, problemas o sugerencias:</p><a class="email" href="mailto:lgmarca@outlook.com.br">lgmarca@outlook.com.br</a><p><a href="suporte.html#es">Ver las respuestas de soporte</a></p></div>
+<div><h2>Aviso de salud</h2><p>SetOn registra entrenamientos y hace estimaciones, como la de calorías. No da diagnósticos ni sustituye a un médico, nutricionista o profesional del ejercicio. Consulta a un médico antes de decidir sobre tu salud. Para personas a partir de 13 años.</p></div>
+</section>
+</main>
+<footer class="rodape"><div class="larg">
+<nav aria-label="Páginas"><a href="index.html#es">Inicio</a><a href="privacidade.html#es">Privacidad</a><a href="suporte.html#es">Soporte</a></nav>
+<p>Hecha para iPhone con iOS 18 o posterior y Apple Watch con watchOS 10 o posterior.</p>
+<p>Las pantallas muestran datos de ejemplo. Dibujo del cuerpo: react-native-body-highlighter (<a href="img/licenca-desenho-do-corpo.txt">licencia MIT</a>).</p><p>Apple, iPhone, Apple Watch, iCloud y App Store son marcas de Apple Inc., registradas en EE. UU. y en otros países. SetOn es una app independiente.</p>
+</div></footer>
+</div>
+<script>
+// Só ajusta o título e o idioma declarado da página. Nada é guardado nem enviado.
+const titulos = { pt: 'SetOn: treino de musculação para iPhone e Apple Watch', en: 'SetOn: strength training log for iPhone and Apple Watch', es: 'SetOn: registro de musculación para iPhone y Apple Watch' };
+function idioma() {
+  const l = titulos[location.hash.slice(1)] ? location.hash.slice(1) : "pt", d = document.documentElement;
+  const troca = () => {
+    d.dataset.idioma = l;
+    document.title = titulos[l];
+    d.lang = l === "pt" ? "pt-BR" : l;
+    scrollTo(0, 0);
+    d.classList.remove("muda");
+    dispatchEvent(new Event("idioma"));
+  };
+  if (!d.dataset.idioma || d.dataset.idioma === l) return troca();
+  d.classList.add("muda"); // apaga devagar, troca e acende
+  setTimeout(troca, 230);
+}
+addEventListener("hashchange", idioma);
+if (!location.hash && /^(en|es)/.test(navigator.language)) location.replace("#" + navigator.language.slice(0, 2));
+idioma();
+</script>
 </body>
 </html>

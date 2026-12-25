@@ -1,0 +1,130 @@
+/* Página inicial: uma academia só, com luz de janela. Fica sempre clara. Sem marca = parada (sem JavaScript ou com movimento reduzido). html[data-mov=on] = cenas presas à rolagem. */
+:root { color-scheme: light; --papel: #e3e2df; --fundo: #e3e2df; --texto: #0b1010; --apoio: #474f50; --linha: #cbcac6; --faixa: #f1f0ee; --destaque: #00706b; --sobre-destaque: #fff; }
+[data-mov=on] { scroll-behavior: auto; }
+body { background: var(--papel); transition: opacity .22s ease; } .muda body { opacity: 0; }
+.botao { background: #00706b; color: #fff; } .botao:hover { background: #005a56; }
+.linguas a, .topo nav a { color: #2f3737; }
+section { position: relative; }
+/* A foto nasce e some na cor da parede: uma seção vira a outra sem corte. */
+.fundo { position: absolute; inset: 0; overflow: hidden; z-index: 0; } .fundo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--papel), transparent 11%, transparent 93%, var(--papel)); }
+.foto { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; max-width: none; object-fit: cover; }
+section > .larg, section > ul { position: relative; z-index: 1; }
+
+/* 1. Abertura */
+.heroi .cena { position: relative; height: 100svh; min-height: 40rem; overflow: hidden; background: var(--papel); }
+.heroi .cena::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--papel)); z-index: 1; opacity: var(--some, 0); }
+.heroi .topo, .diz { position: relative; z-index: 2; }
+.diz { padding-top: clamp(1.5rem, 8svh, 6rem); pointer-events: none; } .diz a { pointer-events: auto; }
+.diz h1 { max-width: 7em; font-size: clamp(3rem, min(5.8vw, 10.5svh), 7rem); line-height: .95; letter-spacing: -.05em; font-weight: 700; text-wrap: wrap; hyphens: manual; }
+.diz p { max-width: 25rem; margin-top: 1.25rem; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.45; color: #1f2727; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin-top: 1.5rem; }
+.acoes a:not(.botao) { display: inline-flex; align-items: center; min-height: 2.75rem; color: #0b1010; }
+.heroi .ferro { position: absolute; inset: 0; z-index: 0; }
+.heroi .ferro img, .filme { position: absolute; inset: 0; width: 100%; height: 100%; } .heroi .ferro img { object-fit: cover; object-position: 75% 80%; } .filme { opacity: 0; }
+.carga { display: none; }
+[data-mov=on] .heroi { height: 330svh; }
+[data-mov=on] .heroi .cena { position: sticky; top: 0; }
+[data-mov=on] .carga { display: block; position: absolute; z-index: 2; opacity: 0; left: max(1.25rem, calc(50% - 40rem)); top: 8%; font-size: min(14vw, 27svh); will-change: transform, opacity; }
+.carga .n { font-size: 1em; line-height: .9; letter-spacing: -.06em; margin: 0; }
+.carga .n small { font-size: .16em; margin-left: .15em; color: inherit; font-weight: 600; }
+.quando { position: relative; height: 1.4em; margin: 0 0 .3em .1em; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 600; }
+.quando span { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1.4; } .quando span + span { opacity: 0; }
+
+/* 2. Série: o iPhone encostado na anilha */
+.serie { min-height: max(100svh, 44rem); }
+.serie .larg { display: block; padding-block: clamp(5rem, 13svh, 8rem); }
+.serie .foto { object-position: 100% 62%; }
+.serie .cabeca { max-width: 22vw; min-width: 17rem; } .serie h2 { font-size: clamp(2.5rem, 4vw, 4.25rem); letter-spacing: -.045em; line-height: .98; }
+.serie .cabeca p { color: #1f2727; font-size: 1.1875rem; max-width: 18rem; }
+
+/* 3. Mapa por dia */
+.mapa { --texto: #0b1010; --apoio: #474f50; background: none; color: var(--texto); overflow: clip; }
+.mapa .fundo { opacity: .42; } [data-mov=on] .mapa { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; } [data-mov=on] .mapa > * { grid-area: 1 / 1; } [data-mov=on] .mapa .fundo { position: sticky; inset: 0 auto auto; width: 100%; height: 100svh; }
+.mapa h2 { font-size: clamp(2rem, 4vw, 4.25rem); letter-spacing: -.045em; line-height: .98; overflow-wrap: normal; }
+.semana { list-style: none; padding: 0; margin: 2rem auto 0; max-width: 21rem; text-align: left; font-size: 1.125rem; }
+.semana li { display: grid; grid-template-columns: 3.25rem 1fr auto; align-items: center; min-height: 3.25rem; border-top: 1px solid var(--linha); transition: opacity .6s ease; }
+.semana li:first-child { border: 0; } .semana b { font-weight: 600; color: var(--apoio); }
+.semana i { width: .875rem; height: .875rem; border-radius: 50%; background: #00857f; transition: transform .6s cubic-bezier(.3, 0, .2, 1); } .semana .falta i { background: none; box-shadow: inset 0 0 0 2px #7b8484; }
+.dias { background: #d2d1cd; } .dias label { transition: background .45s ease, color .45s ease; }
+.r7:checked ~ .cabeca label:first-child, .r30:checked ~ .cabeca label:last-child { background: #00706b; color: #fff; }
+.r7:focus-visible ~ .cabeca label:first-child, .r30:focus-visible ~ .cabeca label:last-child { outline-color: #0b1010; }
+.mapa .faltam { display: grid; justify-items: center; } .faltam span { grid-area: 1 / 1; transition: opacity .45s ease; }
+.r7:checked ~ .cabeca .s30, .r30:checked ~ .cabeca .s7 { display: inline; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+.corpo img { transition: opacity .7s ease; }
+[data-mov=on] .mapa { height: 330svh; }
+[data-mov=on] .mapa .larg { position: sticky; top: 0; min-height: 100svh; padding-block: 2rem; }
+[data-mov=on] .mapa .corpo { justify-items: center; } [data-mov=on] .corpo img { max-height: 88svh; object-fit: contain; }
+.corpo .c0, .corpo .c1 { opacity: 0; }
+[data-mov=on] .mapa[data-dia="0"] .corpo .c0, [data-mov=on] .mapa[data-dia="1"] .corpo .c1 { opacity: 1; }
+[data-mov=on] .mapa:is([data-dia="0"], [data-dia="1"]) .corpo :is(.c7, .c30) { opacity: 0; }
+[data-mov=on] .mapa[data-dia="0"] .semana li, [data-mov=on] .mapa[data-dia="1"] .semana li:nth-child(n+2), [data-mov=on] .mapa[data-dia="2"] .semana li:nth-child(3) { opacity: .3; }
+[data-mov=on] .mapa[data-dia="0"] .semana i, [data-mov=on] .mapa[data-dia="1"] .semana li:nth-child(n+2) i, [data-mov=on] .mapa[data-dia="2"] .semana li:nth-child(3) i { transform: scale(0); }
+
+/* 4. Sua vez */
+.montar { overflow: clip; }
+.montar canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity .6s ease; } .montar[data-pronta] canvas { opacity: 1; }
+.montar .larg { z-index: 2; min-height: max(100svh, 46rem); display: grid; grid-template: "t n" auto "b b" minmax(18rem, 1fr) "d d" auto / 1fr auto; column-gap: 3rem; padding-block: clamp(3.5rem, 9svh, 6rem) clamp(2.5rem, 6svh, 4.5rem); }
+.montar .cabeca { max-width: 24rem; } .montar h2 { font-size: clamp(2.75rem, 4.8vw, 4.75rem); letter-spacing: -.048em; line-height: .95; } .montar .cabeca p { color: #1f2727; font-size: 1.1875rem; }
+.montar .conta { grid-area: n; text-align: right; }
+.montar .n { font-size: clamp(5rem, 11vw, 11rem); letter-spacing: -.06em; line-height: .86; } .montar .n small { font-size: .2em; color: inherit; margin-left: .2em; }
+.montar .lado { margin-top: 1.25rem; font-size: 1.125rem; color: #1f2727; } .montar .lado b { color: #0b1010; font-weight: 600; font-variant-numeric: tabular-nums; }
+.montar .ferro { grid-area: b; margin-top: -4rem; } .montar .ferro img { width: 100%; height: 100%; object-fit: contain; } [data-idioma] .montar .ferro img { display: none; }
+.painel { grid-area: d; display: none; }
+html[data-idioma] .painel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1rem 1.25rem; border-radius: 2rem; background: rgb(244 243 241 / .82); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); box-shadow: 0 0 0 1px rgb(255 255 255 / .5), -14px 26px 50px -18px rgb(20 24 24 / .35); }
+.discos { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.discos button { width: var(--d); height: var(--d); padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #202526 0 58%, #15191a 60% 100%); color: #fff; font: 700 1.125rem/1 "Segoe UI Variable Display", -apple-system, "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; box-shadow: -3px 6px 12px -4px rgb(20 24 24 / .5); cursor: pointer; transition: transform .22s cubic-bezier(.3, 0, .2, 1), opacity .45s ease; }
+.discos button:hover { transform: translateY(-2px); } .discos button:active { transform: scale(.94); }
+.discos button:disabled { opacity: .3; cursor: default; transform: none; }
+.desfaz { display: flex; gap: .5rem; }
+.desfaz button { min-height: 2.875rem; padding: 0 1.25rem; border: 0; border-radius: 99px; background: #dad9d5; color: #0b1010; font: 600 1rem/1 inherit; font-family: inherit; cursor: pointer; transition: background .3s ease, opacity .45s ease; } .desfaz button:hover { background: #cbcac6; } .desfaz button:disabled { opacity: .4; cursor: default; }
+.painel button:focus-visible { outline: 2px solid #00706b; outline-offset: 3px; }
+.painel { position: relative; } .aviso { position: absolute; left: 1.5rem; top: calc(100% + .6rem); margin: 0; color: #1f2727; font-size: .9375rem; opacity: 0; transition: opacity .45s ease; } .voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.montar::before { content: ""; position: absolute; inset: 0 0 auto; height: 13%; z-index: 1; background: linear-gradient(var(--papel), transparent); pointer-events: none; } .montar canvas { z-index: 0; }
+.montar::after { content: ""; position: absolute; inset: auto 0 0; height: 9%; z-index: 1; background: linear-gradient(transparent, var(--papel)); pointer-events: none; }
+
+/* 5. Telas em leque */
+.leque { overflow: clip; padding-block: 8rem 7rem; text-align: center; }
+.leque h2 { font-size: clamp(2.5rem, 5.6vw, 5.5rem); letter-spacing: -.048em; line-height: .96; }
+.leque ul { list-style: none; padding: 0; margin: 4rem auto 0; display: flex; justify-content: center; gap: 2rem; }
+.leque li { width: min(18.5rem, 26vw); padding: .4rem; background: #050707; border-radius: 3rem; box-shadow: inset 0 0 0 1px #000, 0 0 0 2px #8b8781, 0 0 0 3px #4c4a47, -34px 60px 70px -26px rgb(18 22 22 / .55), -10px 18px 24px -10px rgb(18 22 22 / .35); } .leque li img { border-radius: 2.6rem; width: 100%; }
+[data-mov=on] .leque ul { position: relative; display: block; height: calc(min(18.5rem, 26vw) * 2.17 + 6rem); }
+[data-mov=on] .leque li { position: absolute; left: 50%; top: 0; transform: translateX(-50%); will-change: transform; } [data-mov=on] .leque li:nth-child(2) { z-index: 2; }
+.dados { background: none; }
+
+@media (max-width: 62rem) {
+  .montar .larg { width: min(100% - 5rem, 72rem); }
+  [data-mov=on] .mapa .larg { align-content: center; gap: 1.5rem; } [data-mov=on] .corpo img { max-height: 44svh; }
+  .semana { margin-top: 1rem; } .semana li { min-height: 2.5rem; }
+  .mapa .dias { margin-top: 1rem; }
+}
+/* Retrato: o iPhone vem embaixo do texto, não atrás dele. */
+@media (max-aspect-ratio: 1/1) {
+  .heroi .ferro img { object-position: 50% 100%; }
+  .serie { min-height: 0; } .serie .fundo { position: relative; inset: auto; aspect-ratio: 10 / 11; } .serie .foto { top: 0; height: 100%; transform: none !important; } .serie .fundo::after { background: linear-gradient(var(--papel), transparent 14%, transparent 88%, var(--papel)); }
+  .serie { display: flex; flex-direction: column-reverse; } .serie .larg { padding-block: 5rem 1.5rem; } .serie .cabeca, .serie .cabeca p { max-width: 34rem; }
+}
+@media (max-width: 47rem) {
+  .diz { padding-top: 1.25rem; } .diz h1 { font-size: clamp(2.5rem, min(13vw, 6.4svh), 4.5rem); } .diz p { margin-top: .875rem; font-size: 1rem; } .acoes { margin-top: 1rem; gap: .25rem 1.25rem; }
+  [data-mov=on] .carga { top: 9%; font-size: 34vw; }
+  .serie h2 { font-size: clamp(2.5rem, 11.5vw, 3.25rem); }
+  .montar .larg { width: calc(100% - 2.5rem); grid-template: "t" auto "n" auto "b" minmax(19rem, 1fr) "d" auto / minmax(0, 1fr); padding-block: 4rem 3rem; }
+  .montar .conta { text-align: left; margin-top: 1.25rem; } .montar .n { font-size: 27vw; } .montar .lado { margin-top: .75rem; } .montar .ferro { margin-top: .5rem; }
+  html[data-idioma] .painel { padding: .875rem; border-radius: 1.5rem; }
+  .discos { gap: .5rem; } .discos button { width: max(2.75rem, calc(var(--d) * .8)); height: max(2.75rem, calc(var(--d) * .8)); font-size: 1rem; }
+  .desfaz button { min-height: 2.75rem; }
+  .mapa h2 { font-size: clamp(2.125rem, 10vw, 2.75rem); }
+  .mapa .cabeca p { margin-top: .75rem; font-size: 1.0625rem; } [data-mov=on] .corpo img { max-height: 38svh; }
+  .leque { padding-block: 5rem 4rem; } .leque ul { margin-top: 2.5rem; gap: .75rem; } .leque li { width: 46vw; padding: .3rem; border-radius: 1.9rem; } .leque li img { border-radius: 1.65rem; }
+  html:not([data-mov=on]) .leque ul { overflow-x: auto; justify-content: flex-start; padding-inline: 1.25rem; } html:not([data-mov=on]) .leque li { flex: none; }
+  [data-mov=on] .leque ul { height: calc(46vw * 2.17 + 2.5rem); }
+}
+[data-mov=on] .viu .rota { stroke-dasharray: 1 1; animation: risca 2.2s ease-in-out both; } @keyframes risca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+[data-mov=on] .mapa .faltam { transition: opacity .6s ease; } [data-mov=on] .mapa:not([data-dia="3"]) .faltam { opacity: 0; }
+/* Tela baixa: a seção não cabe presa, então rola normalmente. */
+@media (max-height: 46rem) and (max-width: 62rem), (max-height: 38rem) {
+  [data-mov=on] .mapa { height: auto; } [data-mov=on] .mapa .larg { position: relative; min-height: 0; padding-block: 4rem; } [data-mov=on] .corpo img { max-height: 24rem; }
+}
+@media (max-height: 34rem) and (orientation: landscape) {
+  [data-mov=on] .heroi { height: auto; } [data-mov=on] .heroi .cena { position: relative; } [data-mov=on] .carga { display: none; } .heroi .cena { min-height: 32rem; } .diz p { max-width: 21rem; }
+}

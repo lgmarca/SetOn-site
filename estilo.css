@@ -1,8 +1,174 @@
-body { margin: 0; background: #0d1214; color: #e8eeee; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
-h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }
-h2 { font-size: 19px; margin: 28px 0 6px; }
-a { color: #19b3a6; }
-.data, .idiomas { color: #8a9a9a; font-size: 14px; }
-section + section { border-top: 1px solid #243034; margin-top: 48px; padding-top: 24px; }
-ul { padding-left: 20px; }
+/* SetOn: site público. Cores de marca/seton-brand-kit/colors. Sem fontes externas e sem bibliotecas. */
+:root {
+  color-scheme: light dark;
+  --fundo: #fff; --texto: #0b1010; --apoio: #565f64; --linha: #dce0e2; --faixa: #f2f4f5;
+  --destaque: #00706b; --sobre-destaque: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #0b1010; --texto: #f4f7f7; --apoio: #a9b4b4; --linha: #263131; --faixa: #141b1b; --destaque: #00a19b; --sobre-destaque: #0b1010; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 1.0625rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--destaque); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--destaque); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2 { text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+
+/* Idioma: português por padrão; #en e #es trocam o bloco inteiro, mesmo sem JavaScript. */
+.idioma { display: none; }
+#pt { display: block; }
+#en:target, #es:target { display: block; }
+body:has(#en:target) #pt, body:has(#es:target) #pt { display: none; }
+/* Com JavaScript, quem manda é data-idioma (o :target pode falhar quando o endereço muda durante a abertura). */
+html[data-idioma] .idioma { display: none; }
+html[data-idioma="pt"] #pt, html[data-idioma="en"] #en, html[data-idioma="es"] #es { display: block; }
+
+.larg { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem; min-height: 4.25rem; }
+.topo .logo { margin-right: auto; }
+.logo { display: flex; align-items: center; min-height: 2.75rem; }
+.logo img { width: 6.5rem; margin-left: -.5rem; }
+.topo nav a, .linguas a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--apoio); text-decoration: none; font-size: .9375rem; }
+.topo nav:not(.linguas) { display: flex; gap: 1.5rem; }
+.linguas { display: flex; gap: .25rem; }
+.linguas a { min-width: 2.75rem; justify-content: center; }
+.topo a:hover, .linguas a:hover { color: var(--texto); }
+.linguas a[aria-current], .topo nav a[aria-current] { color: var(--texto); font-weight: 600; }
+
+/* Página principal */
+h1, h2, .n { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+h1 { font-size: clamp(2.875rem, 7.1vw, 6.5rem); line-height: 1; letter-spacing: -.042em; font-weight: 700; }
+h2 { font-size: clamp(2.25rem, 5.4vw, 4.5rem); line-height: 1.03; letter-spacing: -.036em; font-weight: 700; }
+.lead { font-size: 1.3125rem; line-height: 1.45; color: var(--apoio); margin-top: 1.5rem; }
+.n { font-weight: 700; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.n small { margin-left: .3em; font-size: .3em; font-weight: 500; letter-spacing: 0; color: var(--apoio); }
+.cabeca p { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; color: var(--apoio); margin-top: 1.5rem; }
+
+.botao { display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem 1.5rem; border-radius: 99px; background: #fff; color: #0b1010; font-weight: 600; text-decoration: none; transition: transform .15s ease-out, background .15s; }
+.botao:hover { background: #dff1ef; }
+.botao:active { transform: scale(.97); }
+
+.serie .larg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 4.5rem; padding-block: 8rem; }
+/* A tela do app usa o mesmo cinza da faixa: não precisa de caixa em volta. */
+.recorte { width: 100%; border-radius: 1.75rem; }
+
+.mapa { --texto: #f4f7f7; --apoio: #a9b4b4; background: #0b1010; color: #f4f7f7; }
+/* Frente, texto no meio, costas. */
+.mapa .larg { position: relative; display: grid; grid-template: "f t c" / minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 2rem; padding-block: 6rem; }
+.mapa .cabeca { grid-area: t; text-align: center; } .frente { grid-area: f; } .costas { grid-area: c; }
+.mapa .cabeca p { text-wrap: balance; }
+.mapa input { position: absolute; opacity: 0; pointer-events: none; }
+.dias { display: inline-flex; gap: .25rem; margin-top: 2.25rem; padding: .25rem; background: #1d2626; border-radius: 99px; }
+.dias label { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.375rem; border-radius: 99px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.r7:checked ~ .cabeca label:first-child, .r30:checked ~ .cabeca label:last-child { background: #00a19b; color: #0b1010; }
+.r7:focus-visible ~ .cabeca label:first-child, .r30:focus-visible ~ .cabeca label:last-child { outline: 2px solid #fff; outline-offset: 3px; }
+.mapa .faltam { margin-top: 1rem; font-size: 1.0625rem; }
+.r7:checked ~ .cabeca .s30, .r30:checked ~ .cabeca .s7 { display: none; }
+.corpo { display: grid; }
+.corpo img { grid-area: 1 / 1; width: 100%; transition: opacity .35s ease; }
+.r7:checked ~ .corpo .c30, .r30:checked ~ .corpo .c7 { opacity: 0; }
+
+.mais { padding-block: 8rem; }
+.grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3.5rem; }
+.grade article { grid-column: span 2; display: flex; flex-direction: column; padding: 1.75rem; background: var(--faixa); border-radius: 1.75rem; overflow: hidden; }
+.grade .g-corrida { grid-column: span 4; }
+.grade h3 { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.012em; font-weight: 600; }
+.grade h3 + p { margin-top: .25rem; min-height: 3.1em; color: var(--apoio); }
+.linha h3 { margin-top: 0; }
+.linha h3 + p { min-height: 0; }
+.arte { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 11rem; }
+.arte .n { font-size: 4.25rem; }
+.g-corrida .arte { min-height: 17rem; margin: -1.75rem -1.75rem 0; border-bottom: 1px solid var(--linha); }
+.g-corrida svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.linha { margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+.linha .n { font-size: 3.5rem; }
+.agua { fill: var(--linha); }
+.ruas { fill: none; stroke: var(--linha); stroke-width: 7; }
+.rota { fill: none; stroke: var(--destaque); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ini { fill: var(--faixa); stroke: var(--destaque); stroke-width: 5; } .fim-r { fill: var(--destaque); }
+.g-pulso .n { font-size: 6rem; }
+.zona { display: grid; grid-template-columns: repeat(5, 1fr); gap: .25rem; margin-top: 1.25rem; }
+.zona i, .barra { height: .375rem; border-radius: 9px; background: var(--linha); }
+.zona .on, .barra i { background: var(--destaque); }
+.barra { margin-top: 1.25rem; } .barra i { display: block; width: 78.6%; height: 100%; border-radius: 9px; }
+.peq { margin-top: .625rem; font-size: .9375rem; color: var(--apoio); }
+.arte .peq:first-child { margin: 0 0 .5rem; }
+.rotinas, .apps { padding: 0; list-style: none; }
+.rotinas li { padding-block: .8125rem; font-weight: 600; border-top: 1px solid var(--linha); } .rotinas li:first-child { border: 0; }
+.apps li { font-size: 2.25rem; line-height: 1.22; font-weight: 700; letter-spacing: -.03em; }
+
+.dados { background: var(--faixa); }
+.dados .larg { padding-block: 9rem; }
+.dados h2 { font-size: clamp(2.5rem, 9.2vw, 8rem); line-height: .98; letter-spacing: -.048em; }
+.dados .larg > div { max-width: 39.4rem; margin: 3rem 0 0 calc((100% - 4.5rem) * 5 / 12 + 4.5rem); }
+.dados p { font-size: 1.1875rem; color: var(--apoio); }
+.dados p + p { margin-top: 1rem; }
+.fim { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 4.5rem; padding-block: 6rem; }
+.fim h2 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
+.fim p { margin-top: .75rem; color: var(--apoio); }
+.email { display: inline-block; padding-block: .5rem; font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Privacidade e suporte */
+.leitura { width: min(100% - 2.5rem, 42rem); margin-inline: auto; padding-block: 3rem 6rem; }
+.leitura h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.06; letter-spacing: -.028em; }
+.leitura .data { margin-top: 1rem; font-size: .9375rem; color: var(--apoio); }
+.leitura .lead { max-width: none; color: var(--texto); }
+.leitura h2 { margin-top: 3rem; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.012em; }
+.leitura h2 + p, .leitura h2 + ul { margin-top: .625rem; }
+.leitura p + p, .leitura p + ul, .leitura ul + p { margin-top: .875rem; }
+.leitura ul { padding-left: 1.25rem; }
+.leitura li + li { margin-top: .375rem; }
+.contato { margin-top: 2rem; padding: 1.5rem; background: var(--faixa); border-radius: 1.25rem; }
+.contato .email { margin-top: 0; }
+.contato p { color: var(--apoio); }
+details { border-top: 1px solid var(--linha); }
+details:last-of-type { border-bottom: 1px solid var(--linha); }
+.leitura h2 + details { margin-top: 1.25rem; }
+summary { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .5rem; height: .5rem; margin: .4rem .25rem 0 0; border: solid var(--apoio); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details[open] summary::after { transform: translateY(.25rem) rotate(225deg); }
+details p, details ul { padding-bottom: 1.25rem; color: var(--apoio); }
+details p + p { margin-top: -.5rem; }
+
+.rodape { border-top: 1px solid var(--linha); padding-block: 2rem 3rem; font-size: .875rem; color: var(--apoio); }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.rodape nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--apoio); }
+.rodape p a { color: inherit; }
+.rodape p { margin-top: .75rem; max-width: 46rem; }
+
+@media (max-width: 62rem) {
+  .serie .larg { grid-template-columns: minmax(0, 1fr); }
+  .mapa .larg { grid-template: "t t" "f c" / minmax(0, 1fr) minmax(0, 1fr); max-width: 38rem; }
+  .serie .larg, .mapa .larg { gap: 3rem; padding-block: 5.5rem; }
+  .recorte { width: min(100%, 35rem); margin-inline: auto; }
+  .grade article, .grade .g-corrida { grid-column: span 3; }
+  .grade .g-corrida { grid-column: 1 / -1; }
+  .larg { width: min(100% - 5rem, 72rem); }
+  .dados .larg > div { margin-left: 0; }
+}
+@media (max-width: 47rem) {
+  .larg { width: calc(100% - 2.5rem); }
+  .topo { gap: .5rem; }
+  .topo nav:not(.linguas) { display: none; }
+  .serie .larg, .mapa .larg { padding-block: 4.5rem; gap: 2.5rem 1rem; }
+  .grade h3 + p { min-height: 0; }
+  .linha { flex-direction: column-reverse; align-items: start; margin-top: 1.25rem; } .linha h3 { margin-top: 0; } .linha .n { font-size: 3.5rem; }
+  /* A tela do app vai até as bordas, no tamanho em que aparece no iPhone. */
+  .recorte { width: calc(100% + 2.5rem); max-width: none; margin-inline: -1.25rem; border-radius: 0; }
+  .mais { padding-block: 5rem; }
+  .grade { grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 2.25rem; }
+  .grade article, .grade .g-corrida { grid-column: auto; }
+  .arte { min-height: 9rem; }
+  .g-corrida .arte { min-height: 13rem; }
+  .dados .larg { padding-block: 5.5rem; }
+  .dados .larg > div { margin-top: 2rem; }
+  .fim { grid-template-columns: minmax(0, 1fr); padding-block: 4.5rem; }
+}
+/* Perguntas do suporte e troca de idioma: abrem e mudam devagar. */
+:root { interpolate-size: allow-keywords; } body { transition: opacity .22s ease; } .muda body { opacity: 0; }
+details::details-content { height: 0; opacity: 0; overflow: clip; transition: height .4s cubic-bezier(.3, 0, .2, 1), opacity .35s ease, content-visibility .4s allow-discrete; } details[open]::details-content { height: auto; opacity: 1; }
+summary::after { transition: transform .35s ease; } .topo a, .linguas a, .rodape a { transition: color .25s ease; }
+@media (prefers-reduced-motion: reduce) { * { transition-property: opacity, color, background-color !important; } .botao:active { transform: none; } }
